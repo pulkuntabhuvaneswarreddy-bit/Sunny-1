@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile | Fresh Meat Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .top-bar { background-color: #2e7d32; color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px; font-size: 0.95rem; font-weight: 600; font-family: sans-serif; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; font-family: sans-serif; }
+        .logo-container { display: flex; align-items: center; text-decoration: none; gap: 10px; }
+        .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+        .brand-name { font-size: 1.4rem; font-weight: 700; color: #2e7d32; }
+        .nav-right-actions { display: flex; align-items: center; gap: 20px; }
+        body { background-color: #ffffff; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; color: #212121; }
+        .profile-content-wrapper { max-width: 450px; margin: 40px auto; padding: 0 20px; }
+        .form-title { font-size: 2rem; font-weight: 800; color: #212121; margin-bottom: 5px; }
+        .form-subtitle { color: #666666; font-size: 0.95rem; margin-bottom: 20px; }
+        .actions-header { display: flex; justify-content: flex-end; margin-bottom: 15px; }
+        .btn-edit { background-color: #4a2d66; color: #ffffff; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 1rem; font-weight: 700; color: #4a2d66; margin-bottom: 8px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #4a2d66; border-radius: 4px; font-size: 1rem; color: #212121; box-sizing: border-box; outline: none; background-color: #ffffff; }
+        .form-group input:read-only, .form-group textarea:read-only { background-color: #fcfcfc; border-color: #cbd5e1; color: #666666; cursor: not-allowed; }
+        .address-row { display: flex; gap: 12px; align-items: stretch; }
+        .address-row textarea { flex: 1; resize: none; }
+        .btn-location { background-color: #4a2d66; color: #ffffff; border: none; padding: 0 20px; border-radius: 4px; font-weight: 600; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .btn-location:disabled { display: none; }
+        .btn-save-container { display: none; margin-top: 25px; }
+        .btn-save-details { width: 100%; background-color: #2e7d32; color: #ffffff; border: none; padding: 14px; border-radius: 4px; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+        .btn-save-details:disabled { opacity: 0.6; cursor: not-allowed; }
+        .save-status-msg { margin-top: 12px; font-size: 0.9rem; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>📞 contact no :- +91 89196 77042</span>
+            <span>✉️ email:- pulkunabhuvaneswarreddy@gmail.com</span>
+        </div>
+    </div>
+    <header>
+        <a href="shop.html" class="logo-container">
+            <img src="logo.jpg" alt="Logo" class="logo-img">
+            <span class="brand-name">Fresh Meat Delivery</span>
+        </a>
+        <div class="nav-right-actions">
+            <a href="shop.html" style="text-decoration: none; color: #212121; font-weight: 600;">🛍️ Shop</a>
+            <a href="cart.html" style="text-decoration: none; color: #212121; font-weight: 600;">🛒 Cart <span id="cartCount" style="background:#2e7d32; color:white; padding:2px 6px; border-radius:50%; font-size:0.8rem;">0</span></a>
+        </div>
+    </header>
+    <div class="profile-content-wrapper">
+        <h2 class="form-title">Your Profile</h2>
+        <p class="form-subtitle">Review or update your stored profile properties.</p>
+        <div class="actions-header"><button type="button" class="btn-edit" id="editToggleButton">✏️ Edit Profile</button></div>
+        <form id="profileUpdateForm">
+            <div class="form-group"><label for="profileFullName">Full Name</label><input type="text" id="profileFullName" readonly></div>
+            <div class="form-group"><label for="profileEmailAddress">Email Address</label><input type="email" id="profileEmailAddress" readonly></div>
+            <div class="form-group"><label for="profileMobileNumber">Mobile Phone Number</label><input type="tel" id="profileMobileNumber" readonly></div>
+            <div class="form-group"><label for="profileRegion">Detected Delivery Region</label><input type="text" id="profileRegion" readonly style="background-color: #f8fafc; border-color: #e2e8f0;"></div>
+            <div class="form-group">
+                <label for="profileAddress">Saved Shipping Address</label>
+                <div class="address-row">
+                    <textarea id="profileAddress" rows="3" readonly></textarea>
+                    <button type="button" class="btn-location" id="getCurrentLocationBtn" disabled>📍 Current Location</button>
+                </div>
+            </div>
+            <div class="btn-save-container" id="saveButtonWrapper">
+                <button type="submit" class="btn-save-details" id="saveDetailsBtn">💾 Save Details</button>
+                <p class="save-status-msg" id="saveStatusMsg"></p>
+            </div>
+        </form>
+    </div>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="script.js"></script>
+    <script type="module">
+        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const editToggle = document.getElementById("editToggleButton");
+            const locationBtn = document.getElementById("getCurrentLocationBtn");
+            const saveWrapper = document.getElementById("saveButtonWrapper");
+            const saveBtn = document.getElementById("saveDetailsBtn");
+            const statusMsg = document.getElementById("saveStatusMsg");
+            const inputs = document.querySelectorAll("#profileUpdateForm input:not(#profileRegion), #profileUpdateForm textarea");
+            const profileForm = document.getElementById("profileUpdateForm");
+
+            const nameIn = document.getElementById("profileFullName");
+            const emailIn = document.getElementById("profileEmailAddress");
+            const phoneIn = document.getElementById("profileMobileNumber");
+            const regionIn = document.getElementById("profileRegion");
+            const addressIn = document.getElementById("profileAddress");
+
+            if (editToggle) {
+                editToggle.addEventListener("click", () => {
+                    saveWrapper.style.display = "block";
+                    if (locationBtn) locationBtn.disabled = false;
+                    inputs.forEach(input => input.removeAttribute("readonly"));
+                });
+            }
+
+            if (profileForm) {
+                profileForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+
+                    const uid = localStorage.getItem("active_user_uid");
+                    if (!uid) {
+                        statusMsg.textContent = "You need to be logged in to save your profile.";
+                        statusMsg.style.color = "#c0392b";
+                        return;
+                    }
+
+                    saveBtn.disabled = true;
+                    saveBtn.textContent = "Saving...";
+                    statusMsg.textContent = "";
+
+                    const updatedProfile = {
+                        fullName: nameIn.value,
+                        email: emailIn.value,
+                        phone: phoneIn.value,
+                        region: regionIn.value,
+                        address: addressIn.value
+                    };
+
+                    try {
+                        await setDoc(doc(window.firebaseDb, "users", uid), updatedProfile, { merge: true });
+
+                        localStorage.setItem("active_user_name", updatedProfile.fullName);
+                        localStorage.setItem("active_user_email", updatedProfile.email);
+                        localStorage.setItem("active_user_phone", updatedProfile.phone);
+                        localStorage.setItem("active_user_region", updatedProfile.region);
+                        localStorage.setItem("active_user_address", updatedProfile.address);
+
+                        statusMsg.textContent = "✅ Profile saved to your account.";
+                        statusMsg.style.color = "#2e7d32";
+
+                        saveWrapper.style.display = "none";
+                        if (locationBtn) locationBtn.disabled = true;
+                        inputs.forEach(input => input.setAttribute("readonly", true));
+                    } catch (err) {
+                        statusMsg.textContent = "❌ Could not save: " + err.message;
+                        statusMsg.style.color = "#c0392b";
+                    } finally {
+                        saveBtn.disabled = false;
+                        saveBtn.textContent = "💾 Save Details";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

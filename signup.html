@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Fresh Meat Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background-color: #ffffff; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; color: #212121; min-height: 100vh; display: flex; flex-direction: column; }
+        .top-bar { background-color: #2e7d32; color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px; font-size: 0.95rem; font-weight: 600; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; }
+        .logo-container { display: flex; align-items: center; text-decoration: none; gap: 10px; }
+        .logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+        .brand-name { font-size: 1.4rem; font-weight: 700; color: #2e7d32; }
+        .auth-split-container { display: flex; flex: 1; min-height: calc(100vh - 120px); }
+        .auth-image-panel { flex: 1.2; background-image: url('c872426f-7238-45d4-844d-8a92342f2a0a.png'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 100%; }
+        .auth-form-panel { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background-color: #ffffff; }
+        .signup-content-container { width: 100%; max-width: 420px; }
+        .form-title { font-size: 2rem; font-weight: 800; color: #212121; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 1rem; font-weight: 700; color: #4a2d66; margin-bottom: 8px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 14px 12px; border: 1px solid #767676; border-radius: 6px; font-size: 1rem; color: #212121; box-sizing: border-box; outline: none; background-color: #ffffff; }
+        .form-group input:focus, .form-group textarea:focus { border: 2px solid #212121; padding: 13px 11px; }
+        .address-row { display: flex; gap: 12px; align-items: stretch; }
+        .address-row textarea { flex: 1; resize: none; }
+        .btn-location { background-color: #4a2d66; color: #ffffff; border: none; padding: 0 24px; border-radius: 6px; font-weight: 600; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .btn-submit { width: 100%; background-color: #2e7d32; color: #ffffff; border: none; padding: 14px; border-radius: 4px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 10px; }
+        @media (max-width: 850px) { .auth-image-panel { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>📞 contact no :- +91 89196 77042</span>
+            <span>✉️ email:- pulkunabhuvaneswarreddy@gmail.com</span>
+        </div>
+    </div>
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="logo.jpg" alt="Logo" class="logo-img">
+            <span class="brand-name">Fresh Meat Delivery</span>
+        </a>
+    </header>
+    <div class="auth-split-container">
+        <div class="auth-image-panel"></div>
+        <div class="auth-form-panel">
+            <div class="signup-content-container">
+                <h2 class="form-title">Create Account</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Mobile Number</label>
+                        <input type="tel" id="signup-phone" placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-address">Delivery Address</label>
+                        <div class="address-row">
+                            <textarea id="signup-address" rows="3" required></textarea>
+                            <button type="button" class="btn-location" id="signupLocationBtn">📍 Location</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Account Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Register & Shop</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

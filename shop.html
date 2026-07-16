@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Marketplace Catalog | Fresh Meat Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .top-bar { background-color: #2e7d32; color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 12px 40px; font-size: 0.95rem; font-weight: 600; }
+        .top-bar-left { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; }
+        .top-bar-left span { display: inline-flex; align-items: center; gap: 6px; }
+        .top-bar-right { display: flex; align-items: center; gap: 12px; }
+        .state-select-dropdown { background-color: #ffffff; color: #212121; border: 2px solid #cbd5e1; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; outline: none; cursor: pointer; }
+        .search-fallback-msg { display: none; grid-column: 1 / -1; text-align: center; padding: 50px 20px; background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 12px; margin: 20px 0; }
+        .search-fallback-msg h3 { color: #4a2d66; font-size: 1.4rem; margin-bottom: 8px; }
+        .search-fallback-msg p { color: #666666; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>📞 contact no :- +91 89196 77042</span>
+            <span>✉️ email:- pulkunabhuvaneswarreddy@gmail.com</span>
+        </div>
+        <div class="top-bar-right">
+            <label for="indiaStateHubSelector" style="margin-right: 4px; color: #ffffff;">Select Delivery Region:</label>
+            <select class="state-select-dropdown" id="indiaStateHubSelector">
+                <option value="andhra-pradesh">Andhra Pradesh</option>
+                <option value="karnataka" selected>Karnataka</option>
+                <option value="maharashtra">Maharashtra</option>
+                <option value="tamil-nadu">Tamil Nadu</option>
+                <option value="telangana">Telangana</option>
+            </select>
+        </div>
+    </div>
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="logo.jpg" alt="Logo" class="logo-img">
+            <span class="brand-name">Fresh Meat Delivery</span>
+        </a>
+        <div class="search-container">
+            <input type="text" id="catalogSearchInput" placeholder="Search from our fresh products...">
+            <button class="search-icon-btn">🔍</button>
+        </div>
+        <div class="nav-right-actions">
+            <a href="profile.html" id="profileMenuButton" style="text-decoration: none; color: var(--dark-charcoal); font-weight: 600;">👤 Profile</a>
+            <a href="cart.html" class="cart-icon-wrapper" style="text-decoration: none; color: var(--dark-charcoal); font-weight: 600;">
+                🛒 Cart <span class="cart-count-badge" id="cartCount" style="top: -10px; right: -16px;">0</span>
+            </a>
+        </div>
+    </header>
+    <div class="categories-nav">
+        <a href="#poultry-section" class="category-item">🐔 Poultry</a>
+        <a href="#mutton-section" class="category-item">🐑 Mutton</a>
+        <a href="#fish-section" class="category-item">🐟 Fish & Seafood</a>
+    </div>
+    <main>
+        <h1 class="main-page-banner">Order Fresh Fish, Chicken and Mutton Online</h1>
+
+        <h2 class="catalog-section-title" id="poultry-section">Poultry - Fresh and Tender</h2>
+        <div class="products-grid" id="poultryGridContainer">
+            <script>
+                const pNames = [
+                    "Chicken - 1 Full Chicken Curry Cut (Skinless)", "Boneless Chicken Breast Fillet", "Chicken Dressed with Skin",
+                    "Fresh Chicken Mince / Kheema", "Free Range Country Chicken / Nattu Koli (With Skin)", "Chicken Lollipop",
+                    "Vigova Duck (Vietnam Variety White Peking Duck, With Skin)", "Chicken Winglets", "Boneless Chicken Cubes",
+                    "Chicken Thigh (Boneless)", "Tandoori Spring Chicken (Skinless)", "Boneless Chicken Breast Fillet (230g to 250g Pack)",
+                    "Chicken Leg And Wing Bones for Soup / Broth - 400g", "Chicken - Whole Uncut (Skinless)", "Boneless Chicken Supreme / Tenderloin (25+ Pieces)",
+                    "Boneless Chicken Thin Steaks (250g Pack)", "Chicken Thigh Boneless (with skin)", "Chicken Thigh / Whole Leg - Pack of 2 Pcs",
+                    "Chicken Thigh Portion", "Chicken Gizzard", "Chicken Hearts", "Chicken Skeleton Soup Bones for Broth / Stock (Janatha Chicken)",
+                    "Chicken Mix Cut (neck, wings, tail part and backbone pieces)", "Chunky Chicken Meat & Bones, Small Cuts", "Chicken Thigh / Whole Leg With Skin - Pack of 2 Pcs"
+                ];
+                const pPrices = [189, 299, 169, 275, 299, 209, 309, 175, 299, 299, 169, 176, 59, 189, 274, 165, 267, 249, 223, 74, 49, 49, 75, 95, 225];
+                const pOld = [199, 349, 189, 329, 349, 239, 379, 229, 339, 329, 189, 176, 85, 199, 329, 225, 299, 261, 279, 124, 125, 125, 80, 99, 250];
+                const pUnits = ["/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/pack", "/pack", "/500g", "/500g", "/pack", "/500g", "/pack", "/500g", "/500g", "/500g", "/500g", "/500g", "/pack", "/pack"];
+                for(let i=0; i<25; i++) {
+                    document.write(`
+                        <div class="product-card" data-name="${pNames[i].toLowerCase()}">
+                            <div class="img-frame"><img src="Fresh-Cut-Chicken-Tillman_s-Meats-61942027_1200x1200.webp" alt="Poultry Cut"><span class="halal-badge">▲ HALAL</span></div>
+                            <div class="product-info-panel">
+                                <h3 class="product-title">${pNames[i]}</h3>
+                                <div class="pricing-row"><span class="old-price">₹${pOld[i]}.00</span><span class="current-price">₹${pPrices[i]}.00</span><span class="weight-unit">${pUnits[i]}</span></div>
+                                <p class="promo-caption">${i===0 ? 'Get 11 @ Rs.359/kg. Code: 359C' : ''}</p>
+                                <button class="btn-add" onclick="pushToBasketStack('${pNames[i]}', ${pPrices[i]}, 'Fresh-Cut-Chicken-Tillman_s-Meats-61942027_1200x1200.webp')">Add to Cart</button>
+                            </div>
+                        </div>
+                    `);
+                }
+            </script>
+        </div>
+        <h2 class="catalog-section-title" id="mutton-section">Fresh Meat (Goat / Lamb)</h2>
+        <div class="products-grid" id="muttonGridContainer">
+            <script>
+                const mNames = [
+                    "Tender Goat / ಮಟನ್ - Curry Cut", "Tender Lamb - Curry Cut", "Goat Raan / Leg Portion / ಮೇಕೆ ಕಾಲು ಮಾಂಸ",
+                    "Mutton Fat", '"Exclusive" Bengal Rich Goat (Khashi) (Kolkata)', "Lamb Rib Bone Pieces (230g to 250g pack)",
+                    "Goat / ಮೇಕೆ - Ribs Bone Pieces (250g pack)", "Goat / ಮೇಕೆ - Shanks (3 piece / 380g to 420g Pack)", "Lamb - Shanks (3 Pieces / 380g to 420g Pack)",
+                    "Tender Goat / ಮಟನ್ - Curry Cut (480 to 500g Pack)", "Tender Lamb - Boneless Curry Cut (280 - 300g Pack)", "Tender Goat / ಮೇಕೆ - Boneless Curry Cut (280 - 300g)",
+                    "Goat / ಮೇಕೆ - Chops (480 - 500g Pack)", "Lamb - Chops (480 - 500g Pack)", "Goat Saddle (480 - 500g Pack)",
+                    "Goat Neck Steak (480 - 500g Pack)", "Lamb Raan / Leg Portion - Curry Cut (380 - 400g Pack)", "Goat / ಮೇಕೆ - Leg Steaks (380 - 400g Pack)",
+                    "Lamb - Leg Steaks (380 - 400g Pack)", "Goat / ಮೇಕೆ - Shoulder Curry Cut (380 - 400g Pack)", "Lamb Shoulder Curry Cut (380 - 400g Pack)",
+                    "Tender Goat / ಮೇಕೆ - Biryani Cut (480 to 500g Pack)", "Tender Lamb - Biryani Cut (480g to 500g Pack)", "Rich Lamb Mince / Kheema (280g to 300g Pack)",
+                    "Lean Tender Goat - Curry Cut (480g to 500g Pack)"
+                ];
+                const mPrices = [549, 575, 575, 149, 549, 219, 225, 475, 478, 549, 425, 429, 525, 525, 585, 425, 525, 525, 479, 549, 549, 525, 549, 299, 575];
+                const mOld = [649, 649, 599, 249, 549, 299, 300, 475, 499, 549, 425, 450, 550, 599, 599, 550, 599, 549, 499, 585, 599, 575, 599, 425, 570];
+                const mUnits = ["/500g", "/500g", "/500g", "/500g", "/500g", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack"];
+                const muttonImg = "FRESH-MUTTON-CURRY-CUT.jpg";
+                for(let i=0; i<25; i++) {
+                    document.write(`
+                        <div class="product-card" data-name="${mNames[i].toLowerCase()}">
+                            <div class="img-frame"><img src="${muttonImg}" alt="Mutton Cut"><span class="halal-badge">▲ HALAL</span></div>
+                            <div class="product-info-panel">
+                                <h3 class="product-title">${mNames[i]}</h3>
+                                <div class="pricing-row"><span class="old-price">₹${mOld[i]}.00</span><span class="current-price">₹${mPrices[i]}.00</span><span class="weight-unit">${mUnits[i]}</span></div>
+                                <p class="promo-caption"></p>
+                                <button class="btn-add" onclick="pushToBasketStack('${mNames[i]}', ${mPrices[i]}, '${muttonImg}')">Add to Cart</button>
+                            </div>
+                        </div>
+                    `);
+                }
+            </script>
+        </div>
+        <h2 class="catalog-section-title" id="fish-section">Freshwater Fish - Cleaned Options Available</h2>
+        <div class="products-grid" id="fishGridContainer">
+            <script>
+                const fNames = [
+                    "Tilapia / Jalebi Fish (Large)", "Rohu / Rui / ರೋಹು (Size/Grade: 1kg to 1.5kg) - One Fish", "Snake Head Fish / Varaal / Bral / Kannan / Shol / Murrel",
+                    "Pearl Spot / Karimeen / Koral (Medium)", "Grey Mullet / Thirutha / Bhangor / ಮಡಾಲೆ", "Fresh Indian Baasa / Pangasius / Pangas",
+                    "Bhetki / ಭೆಟ್ಕಿ / Barramundi / Asian Seabass / Kalanji", "Barramundi / Bhetki / Asian Seabass - Whole Cleaned", "Rupchanda / Roopchand / River Pomfret",
+                    "Freshwater Anchovy / Kozhuva / Natholi / Kachki / ಕಾಚಿಕಿ (Whole)", "Kumarakom Karimeen / Pearlspot (Medium)", "Catla / ಕಟ್ಲಾ (1kg to 2kg)",
+                    "Fresh Indian Baasa / Pangasius / Pangas - Cube (480g to 500g)", "Fresh Indian Baasa / Pangasius / Pangas - Boneless Cubes 200g", "Bhetki / ಭೆಟ್ಕಿ / Barramundi / Asian Seabass / Kalanji - Fillet",
+                    "Catla / ಕಟ್ಲಾ, Head Cut Pieces", "Bhetki / ಭೆಟ್ಕಿ / Barramundi / Asian Seabass / Kalanji - Bengali Cut", "Fresh Indian Baasa / Pangasius / Pangas - Curry Cut (w/o head)",
+                    "Fresh Indian Baasa / Pangasius / Pangas - Tikka Cut (300g Pack)", "Fresh Indian Baasa / Pangasius / Pangas - Fish Finger Cut (300g)", "Chicken Skinless Curry Cut + Baasa Boneless Fillets",
+                    "Chicken Skinless Curry Cut + Baasa Boneless Cubes", "Grey Mullet / Thirutha - Steaks (480g to 500g Pack)", "Chicken Skinless Curry Cut + Fresh Indian Baasa - Bengali Cut",
+                    "Pearl Spot / Karimeen / Koral (Medium) - Whole Cleaned (140g)"
+                ];
+                const fPrices = [119, 139, 299, 249, 369, 109, 549, 834, 199, 209, 279, 159, 436, 197, 805, 69, 631, 242, 294, 304, 599, 620, 709, 352, 337];
+                const fOld = [239, 219, 449, 479, 439, 159, 809, 920, 259, 299, 329, 229, 520, 210, 940, 99, 631, 275, 374, 405, 702, 732, 802, 442, 440];
+                const fUnits = ["/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/500g", "/pack", "/pack", "/pack", "/500g", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack", "/pack"];
+                const fishImg = "istockphoto-1156027693-612x612.jpg";
+                for(let i=0; i<25; i++) {
+                    document.write(`
+                        <div class="product-card" data-name="${fNames[i].toLowerCase()}">
+                            <div class="img-frame"><img src="${fishImg}" alt="Fish Cut"><span class="halal-badge">▲ FRESH</span></div>
+                            <div class="product-info-panel">
+                                <h3 class="product-title">${fNames[i]}</h3>
+                                <div class="pricing-row"><span class="old-price">₹${fOld[i]}.00</span><span class="current-price">₹${fPrices[i]}.00</span><span class="weight-unit">${fUnits[i]}</span></div>
+                                <p class="promo-caption"></p>
+                                <button class="btn-add" onclick="pushToBasketStack('${fNames[i]}', ${fPrices[i]}, '${fishImg}')">Add to Cart</button>
+                            </div>
+                        </div>
+                    `);
+                }
+            </script>
+        </div>
+        <div class="search-fallback-msg" id="noProductsFallbackBlock">
+            <h3>⚠️ Item Not Available</h3>
+            <p>We couldn't find any cuts matching your search query. Please double-check the spelling or try searching for chicken, mutton, or fish varieties.</p>
+        </div>
+    </main>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="script.js"></script>
+    <script>
+        function pushToBasketStack(name, price, img) {
+            let activeBasket = JSON.parse(localStorage.getItem("global_basket_array") || "[]");
+            activeBasket.push({ name: name, price: parseInt(price), img: img });
+            localStorage.setItem("global_basket_array", JSON.stringify(activeBasket));
+            if (typeof window.addItemToCartData === 'function') { window.addItemToCartData(); }
+            // Persist the updated basket to Firestore (no-ops for guests).
+            if (typeof window.saveCartToFirestore === 'function') { window.saveCartToFirestore(activeBasket); }
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            const searchInput = document.getElementById("catalogSearchInput");
+            const fallbackMsg = document.getElementById("noProductsFallbackBlock");
+            const sectionTitles = document.querySelectorAll(".catalog-section-title");
+            if (searchInput) {
+                searchInput.addEventListener("input", (e) => {
+                    const searchString = e.target.value.toLowerCase().trim();
+                    const allProductCards = document.querySelectorAll(".product-card");
+                    let totalMatchesVisible = 0;
+                    allProductCards.forEach(card => {
+                        const productName = card.getAttribute("data-name");
+                        if (productName.includes(searchString)) {
+                            card.style.display = "block";
+                            totalMatchesVisible++;
+                        } else {
+                            card.style.display = "none";
+                        }
+                    });
+                    if (totalMatchesVisible === 0 && searchString !== "") {
+                        fallbackMsg.style.display = "block";
+                        sectionTitles.forEach(title => title.style.display = "none");
+                    } else {
+                        fallbackMsg.style.display = "none";
+                        sectionTitles.forEach(title => title.style.display = "block");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
